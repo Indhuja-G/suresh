@@ -1,0 +1,71 @@
+Maven Workflow (Process)
+--------------------------------
+
+
+Install Maven:
+
+Download Maven from Apache Maven.
+Set up MAVEN_HOME and add it to the PATH.
+
+********************************************************
+
+mvn -version  (Verify installation)
+
+mvn archetype:generate  (Use an archetype to create a new project)
+
+Navigate to the project directory.
+
+1. Define Project Configuration:
+
+    Edit the pom.xml file to define dependencies, plugins, and build configuration.
+
+2. Build the Project:
+
+    Compile, test, and package the project using Maven commands.
+
+3. Manage Dependencies:
+
+    Add required dependencies to the pom.xml file, and Maven will fetch them from the central repository.
+
+
+
+
+mvn archetype:generate  (Generate a New Maven Project)
+
+mvn package  (Build and Package)
+
+mvn compile  (Compile Code)
+
+mvn test  (Run Tests)
+
+mvn install  (Install to Local Repository)
+
+mvn deploy  (Deploy to Remote Repository)
+
+
+
+mvn dependency:resolve  (Download Dependencie)
+
+mvn dependency:tree  (List Dependencies:)
+
+mvn clean  (Clean Target Directory)
+
+mvn validate  (Validate Project Structure)
+
+mvn spring-boot:run  (For projects with a spring-boot dependency)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

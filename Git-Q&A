@@ -1,0 +1,198 @@
+https://www.simplilearn.com/tutorials/git-tutorial/git-interview-questions
+
+
+
+************************************************************************
+
+1.  Install Git on your system.
+    Create a GitHub account.
+    Set up SSH keys (optional but recommended for secure access).
+
+2.  Set Up Git Locally
+    Configure Git (first-time setup):
+
+
+1.  git config --global user.name "Your Name"
+    git config --global user.email "youremail@example.com"
+
+
+2.  Verify Configuration:
+
+    git config --list
+
+cd /path/to/your/project
+
+git init
+
+git add .
+
+git commit -m "Initial commit"
+
+git remote add origin <repository-url>
+
+git remote -v
+
+git push -u origin main
+
+git push
+
+git pull origin main
+
+git status
+
+git log    ( view commit history )
+
+git checkout -b new-branch
+
+git checkout branch-name
+
+git merge branch-name
+
+
+*****************************************************************************
+
+
+
+1. What is Git, and how does it work?
+
+Answer: Git is a distributed version control system that allows multiple developers to work on the same project simultaneously. It tracks changes in the files and directories, and enables users to collaborate, share, and manage the source code history.
+
+How it works: Git works by creating a local repository on each developer's machine. Changes are first made in the local repository and committed. The changes can later be pushed to a central repository or pulled from it for collaboration.
+
+
+
+
+2. What is the difference between Git and GitHub?
+
+Answer:
+Git is a version control system (VCS) used to track changes in code and files in a local repository.
+GitHub is a cloud-based platform that hosts Git repositories and provides a web interface to manage and collaborate on Git repositories. GitHub allows teams to share repositories, manage issues, and contribute to open-source projects.
+
+
+
+3. What is the use of the git clone command?
+
+Answer: The git clone command is used to create a copy of an existing remote repository on your local machine. It copies all the files, branches, and history of the project.
+Example:
+
+git clone https://github.com/username/repository.git
+
+
+
+
+4. What is the difference between git pull and git fetch?
+
+Answer:
+git pull: This command fetches the latest changes from the remote repository and automatically merges them into the current branch.
+git fetch: This command only fetches the latest changes from the remote repository but does not merge them into the current branch. You need to manually merge the changes with git merge if you want them.
+
+
+
+
+
+5. How do you create a new branch in Git?
+
+Answer: To create a new branch, you can use the git branch command followed by the name of the branch.
+Example:
+
+git branch new-feature
+
+To switch to the newly created branch, use:
+git checkout new-feature
+
+
+Alternatively, you can create and switch to a new branch in one step using:
+git checkout -b new-feature
+
+
+
+
+
+
+6. What is the purpose of the .gitignore file?
+
+Answer: The .gitignore file specifies which files or directories should not be tracked by Git. It is typically used to exclude build files, log files, and sensitive data (like passwords or API keys).
+
+Example: A simple .gitignore might look like:
+
+node_modules/
+*.log
+.env
+
+
+
+
+
+
+7. How do you resolve merge conflicts in Git?
+
+Answer: A merge conflict occurs when changes in two branches cannot be automatically merged. To resolve merge conflicts:
+    1-Git will mark the conflicted file.
+    2-Open the file, manually review the changes, and choose which parts of the code to keep.
+
+    3-After resolving the conflict, mark the file as resolved with:
+    git add <file-name>
+
+
+    Finally, complete the merge with:
+    git commit
+
+
+
+
+
+
+
+
+8. What is the git rebase command, and how does it differ from git merge?
+
+Answer:
+git rebase: Rebase is used to apply the changes from one branch onto another branch. It "replays" commits from one branch on top of another, keeping the commit history linear.
+git merge: Merge combines the changes from one branch into another, creating a merge commit. It does not modify the commit history.
+Difference: git rebase rewrites commit history, while git merge creates a merge commit that retains history from both branches.
+
+
+
+
+
+
+9. What is GitHub Flow?
+
+Answer: GitHub Flow is a lightweight, branch-based workflow that involves the following steps:
+Create a new branch from the main branch.
+Make your changes and commit them to the new branch.
+Push the branch to GitHub.
+Open a pull request (PR) to merge the changes into the main branch.
+Review the PR, discuss with the team, and merge it once approved.
+
+
+
+
+
+
+10. How do you revert a commit in Git?
+
+Answer: There are a few ways to revert changes:
+git revert: This command creates a new commit that undoes the changes made by a previous commit.
+
+git revert <commit-hash>
+git reset: This command moves the HEAD pointer to a previous commit, effectively removing commits from the history.
+Soft reset (keeps changes in your working directory):
+
+git reset --soft <commit-hash>
+Hard reset (discards changes):
+
+git reset --hard <commit-hash>
+
+
+
+
+
+
+
+Bonus: Commonly Asked Git Commands
+-----------------------------------
+git status: Shows the current status of your working directory and staging area.
+git log: Displays the commit history of the repository.
+git diff: Shows the differences between your working directory and the staged changes or between commits.
+

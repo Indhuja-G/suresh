@@ -1,0 +1,96 @@
+Project Overview:
+-----------------
+This project involved data sharing between dealers and the Nissan Management System.
+The objective was to maintain stable, secure, and high-performing systems to support data exchange and application hosting.
+
+Role and Responsibilities:
+--------------------------
+As a Cloud DevOps Engineer, I managed the Linux systems, automated processes, maintained AWS infrastructure, and ensured system security. Here’s what I did:
+
+
+
+Project Overview:
+--------------------- 
+{ "My primary role as a Cloud DevOps Engineer on the One-TD and TDA (Alliance Project) team was to manage and optimize the infrastructure supporting data sharing between Nissan's dealer network and its management system. The project involved a team of 35 members and relied heavily on AWS, Linux systems, and DevOps tools to ensure stable and efficient operations."}
+
+
+1. Linux System Administration:
+---------------------------------
+--> Administered and maintained JBoss application servers on Red Hat and Ubuntu to ensure system reliability and performance.
+--> Automated repetitive tasks using Shell Scripting, reducing manual intervention and improving efficiency.
+--> Configured and managed user accounts, permissions, and security settings to align with organizational policies.
+
+2. Version Control
+-------------------
+--> Used Git for version control:
+    --Managed branching, tagging, and build/release strategies.
+    --Ensured efficient collaboration among the development team.
+
+3. Monitoring and Troubleshooting:
+---------------------------------------
+--> Monitored system performance using AWS CloudWatch and Grafana dashboards.
+--> Analyzed application logs to identify and resolve issues.
+--> Raised tickets in JIRA for critical issues and collaborated with developers to resolve them within SLA timelines.
+
+4. Security Management:-
+-------------------------
+--> Conducted NVA (Network Vulnerability Assessments) using Nessus Vulnerability Scanner (IBM) to identify and fix security vulnerabilities.
+--> Ensured system compliance by performing software upgrades and patch management.
+
+5. Backup and Recovery:
+------------------------
+--> Designed and implemented backup and recovery strategies for critical MySQL and MariaDB databases to minimize downtime during outages.
+
+
+6. AWS Infrastructure Management:
+-------------------------------------
+Managed AWS resources, including:
+--> Compute Engines: EC2 instances for application hosting.
+--> Load Balancing: Configured Elastic Load Balancers for high availability.
+--> Auto Scaling: Set up auto-scaling groups to handle varying traffic loads.
+--> Storage: Used S3 for storage and Glacier for backups and archival.
+
+
+7. Collaboration and Optimization:
+-----------------------------------
+--> Collaborated with application and database teams to optimize configurations for hosting applications.
+--> Provided Level-2 support to diagnose and resolve escalated technical issues.
+
+Tools Used:
+----------
+1. Linux Administration: Red Hat, Ubuntu, JBoss App servers.
+2. Automation: Shell scripting.
+3. Version Control: Git.
+4. Monitoring: AWS CloudWatch, Grafana.
+5. Issue Tracking: JIRA.
+6. Security: Nessus Vulnerability Scanner (IBM).
+7. Database Management: MySQL, MariaDB.
+8. AWS Services: EC2, S3, Glacier, ELB (Elastic Load Balancer), Auto Scaling.
+
+
+
+
+
+
+Process Workflow
+-----------------
+1. System Management: Ensured Linux systems were stable and reliable through automation and monitoring.
+2. Issue Resolution: Identified and resolved system issues by analyzing logs and collaborating with developers.
+3. Security Compliance: Conducted vulnerability assessments and applied patches.
+4. Infrastructure Management: Managed AWS resources like EC2, S3, and load balancers for application hosting and backups.
+5. Collaboration: Worked closely with teams to optimize configurations and meet SLA timelines.
+
+
+
+
+Example Scenario to Explain:
+----------------------------
+Problem: A critical application was experiencing performance issues.
+Solution:
+
+Used AWS CloudWatch and Grafana to monitor performance metrics.
+Identified high memory usage on an EC2 instance.
+Optimized resource allocation by resizing the instance and updating load balancer settings.
+Result: Improved performance and stability for the application.
+
+

@@ -1,0 +1,93 @@
+Linux Questions
+------------------
+1. What is the difference between a process and a thread?
+
+Process: An independent execution unit with its own memory space.
+Thread: A lightweight sub-process sharing the same memory space as the process.
+Example in Real-Time: Monitoring the load using top or htop, analyzing which processes consume high CPU/memory.
+
+--------------------------------------------------------------------------------------------------------------
+
+2. How do you troubleshoot a high CPU usage issue?
+
+
+Use commands like top, htop, or ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%cpu to identify the process consuming resources.
+Real-time action:
+Check logs (e.g., /var/log/syslog).
+Restart the service if needed: sudo systemctl restart <service>.
+Kill a problematic process: kill -9 <PID>.
+
+-------------------------------------------------------------------------------------------------------------
+
+3. How to check disk usage and identify large files?
+
+df -h
+du -sh /path/*
+find / -type f -size +1G -exec ls -lh {} \;
+
+
+-----------------------------------------------------------------------------------------------------------------
+
+
+4. Explain file permissions in Linux.
+
+
+Format: rwx for owner, group, others.
+Change permissions: chmod 755 file.txt.
+Real-time: Setting executable permissions for scripts used in batch processing.
+
+-----------------------------------------------------------------------------------------------------------------------
+
+5. What is crontab? How do you use it?
+
+Definition: Scheduler to automate tasks.
+
+eg:
+# Run backup.sh daily at midnight
+0 0 * * * /path/to/backup.sh
+
+Use case: Scheduling backups or log cleanups.
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+6. How do you handle service monitoring and recovery?
+
+systemctl status <service>
+systemctl restart <service>
+journalctl -u <service>
+
+Real-time example: Monitoring Apache or Nginx and restarting them upon failure.
+------------------------------------------------------------------------------------------------------------------
+
+
+Shell Scripting Questions
+************************************************************************
+1. Write a script to check if a file exists and is readable.
+
+#!/bin/bash
+file="/path/to/file"
+if [[ -f "$file" && -r "$file" ]]; then
+    echo "File exists and is readable"
+else
+    echo "File does not exist or is not readable"
+fi
+
+---------------------------------------------------------------------------------------------------------
+************************************************
+2. How do you automate log rotation using a script?
+
+#!/bin/bash
+log_dir="/var/log/myapp"
+backup_dir="/backup/logs"
+find "$log_dir" -type f -mtime +7 -exec mv {} "$backup_dir" \;
+
+---------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+LINUX -COMMANDS
+*****************
+

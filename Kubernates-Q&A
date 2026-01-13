@@ -1,0 +1,148 @@
+1. What is Kubernetes?
+
+Answer: Kubernetes is an open-source container orchestration platform used for automating the deployment, scaling, and management of containerized applications. It helps manage clusters of hosts running containers, providing tools for deploying applications, scaling them as needed, and managing their lifecycle.
+
+
+
+2. What are Pods in Kubernetes?
+
+Answer: A Pod is the smallest and simplest unit in Kubernetes. It is a group of one or more containers that are deployed together on the same host. Containers in a Pod share the same network namespace (IP address and port space), storage, and lifecycle. Pods are typically used to run single or multiple tightly coupled application containers.
+
+
+
+3. What is the difference between a Pod and a Container?
+
+Answer:
+A Container is a lightweight, standalone, executable package that contains everything needed to run a piece of software, including the code, runtime, libraries, and dependencies.
+A Pod is an abstraction over one or more containers. It groups containers that need to share resources such as network and storage. A Pod itself does not contain the software or the code to run the application but organizes containers that do.
+
+
+
+
+4. What is a ReplicaSet in Kubernetes?
+
+Answer: A ReplicaSet is a Kubernetes resource that ensures a specified number of replica Pods are running at any given time. It helps maintain the desired state by automatically replacing Pods that are deleted or terminated. While similar to a Deployment, ReplicaSets are usually managed indirectly by Deployments.
+
+
+
+5. What is the role of the Kubernetes Controller?
+
+Answer: A Kubernetes Controller continuously monitors the current state of the cluster and tries to reconcile it with the desired state specified by the user. Examples include the ReplicaSet Controller (for managing Pods), the Deployment Controller (for rolling updates), and the StatefulSet Controller (for stateful applications).
+
+
+
+
+6. What is a Service in Kubernetes?
+
+Answer: A Service is an abstraction in Kubernetes that provides a stable, persistent IP address and DNS name to access a set of Pods. Services can expose applications inside or outside the Kubernetes cluster. There are different types of services, such as:
+ClusterIP (default): Exposes the service within the cluster.
+NodePort: Exposes the service on each node's IP address at a static port.
+LoadBalancer: Exposes the service externally via a cloud provider's load balancer.
+ExternalName: Maps a service to an external DNS name.
+
+
+
+7. What is the difference between Deployments and StatefulSets in Kubernetes?
+
+Answer:
+Deployments are for stateless applications where the Pods can be replaced easily. They handle rolling updates and scaling.
+StatefulSets are for stateful applications that require stable, unique network identities and persistent storage across Pods. They are used when applications need to retain state, like databases.
+
+
+
+
+8. How does Kubernetes manage persistent storage?
+
+Answer: Kubernetes manages persistent storage through Persistent Volumes (PVs) and Persistent Volume Claims (PVCs):
+Persistent Volumes (PVs) are pieces of storage in the cluster provisioned by the administrator.
+Persistent Volume Claims (PVCs) are requests for storage by users or applications. PVCs allow Pods to claim storage from a PV. Kubernetes also supports dynamic provisioning where storage volumes are automatically created based on a PVC.
+
+
+
+
+9. What are Namespaces in Kubernetes?
+
+Answer: Namespaces are a way to divide cluster resources into logically named groups. They allow multiple teams or projects to work within the same Kubernetes cluster by isolating resources such as Pods, Services, and Deployments. Namespaces help with managing resources and access control within a cluster.
+
+
+
+10. How does Kubernetes handle scaling?
+
+Answer: Kubernetes supports both horizontal scaling (scaling out) and vertical scaling (scaling up).
+Horizontal scaling: This is done by adding more replicas of a Pod, which can be achieved with a Deployment or ReplicaSet. The Horizontal Pod Autoscaler (HPA) can automatically scale Pods based on CPU usage or other custom metrics.
+Vertical scaling: This involves adjusting the CPU or memory requests and limits for a Pod. Vertical scaling is less common than horizontal scaling.
+
+
+
+
+
+11. What is Helm in Kubernetes?
+
+Answer: Helm is a package manager for Kubernetes that helps you define, install, and manage Kubernetes applications. Helm uses Charts, which are packages of pre-configured Kubernetes resources, to deploy applications in a consistent and repeatable manner. Helm simplifies the deployment process and allows easy version control and upgrades.
+
+
+
+12. What is a ConfigMap in Kubernetes?
+
+Answer: A ConfigMap is a Kubernetes object that stores non-sensitive configuration data in key-value pairs. ConfigMaps allow you to separate configuration from application code and share the configuration across multiple Pods or containers.
+
+
+
+
+13. What is the role of the Kubernetes Scheduler?
+
+Answer: The Scheduler is responsible for assigning Pods to nodes in the cluster based on available resources, policies, and constraints. It takes into account factors such as CPU, memory, node affinity, taints, and tolerations to make placement decisions.
+
+
+
+
+14. What are Taints and Tolerations in Kubernetes?
+
+Answer:
+Taints are applied to nodes to mark them as unsuitable for certain Pods. They prevent Pods from being scheduled on nodes unless the Pod has a matching toleration.
+Tolerations are applied to Pods and allow them to be scheduled on nodes with specific taints.
+
+
+
+
+15. What is a Kubernetes Ingress?
+
+Answer: Ingress is a Kubernetes resource that manages external access to services, typically HTTP and HTTPS. It provides routing rules to route external traffic to the appropriate services inside the cluster. An Ingress Controller is required to implement the Ingress resource and manage the routing.
+
+
+
+16. What is a DaemonSet in Kubernetes?
+
+Answer: A DaemonSet ensures that a copy of a Pod runs on all (or some) nodes in the cluster. It is useful for deploying system-level applications such as monitoring agents, log collectors, or networking tools on every node in the cluster.
+
+
+
+17. What is a Kubernetes Job?
+
+Answer: A Job in Kubernetes ensures that a specified number of Pods successfully complete their work. Jobs are useful for batch processing tasks that need to run to completion, such as data migrations or batch jobs. After the Job has finished, the Pods are terminated.
+
+
+
+18. Explain the Kubernetes Control Plane components.
+
+Answer: The Kubernetes Control Plane manages the state of the cluster and includes the following components:
+API Server: Exposes the Kubernetes API and serves as the entry point for all cluster commands.
+Controller Manager: Runs controllers to maintain the desired state of the cluster (e.g., maintaining the number of replicas).
+Scheduler: Decides which node a new Pod should run on.
+etcd: A distributed key-value store that stores all cluster data.
+
+
+
+19. What is the purpose of the kube-proxy?
+
+Answer: kube-proxy is responsible for maintaining network rules for Pod communication and service discovery in the cluster. It manages the networking for services, ensuring that requests to a service are forwarded to the correct Pods.
+
+
+
+20. How would you troubleshoot a Pod in Kubernetes?
+
+Answer:
+Use kubectl describe pod <pod-name> to get detailed information about the Pod’s status, events, and potential issues.
+Use kubectl logs <pod-name> to view the logs of a specific container in the Pod.
+Use kubectl get pods to check the status of the Pods.
+Look for common issues such as resource limits, readiness/liveness probe failures, or misconfigurations.

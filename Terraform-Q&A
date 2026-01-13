@@ -1,0 +1,174 @@
+1. Install Terraform
+-->Download Terraform from the official Terraform site.
+-->Add it to your system's PATH.
+
+
+terraform version
+
+
+2. Terraform Workflow
+
+Write Configuration: Define infrastructure resources in .tf files.
+Initialize Terraform: Set up the environment and download necessary providers.
+Plan Changes: Preview changes Terraform will make to your infrastructure.
+Apply Changes: Deploy infrastructure.
+Manage Infrastructure: Use Terraform commands to update, scale, or destroy resources.
+
+
+
+terraform init
+
+terraform validate
+
+terraform fmt
+
+terraform plan
+
+terraform apply
+
+terraform show
+
+terraform state list
+
+terraform state show aws_instance.example
+
+
+terraform destroy
+
+terraform output
+
+terraform workspace new dev ( Create a new workspace )
+
+terraform workspace select dev  ( Switch between workspace )
+
+
+********************************************************************************************
+
+
+
+1. Provider Configuration (AWS)
+Before creating any AWS resources, you need to configure the provider in your Terraform script.
+
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+
+*********************************************************
+
+2. Create an EC2 Instance
+This example shows how to create an EC2 instance with a specified AMI and instance type.
+
+
+resource "aws_instance" "example" {
+  ami           = "ami-12345678"    # Replace with your desired AMI ID
+  instance_type = "t2.micro"
+
+  tags = {
+    Name = "MyEC2Instance"
+  }
+}
+
+
+
+***************************************************************************
+
+
+3. Create an S3 Bucket
+This example demonstrates how to create an S3 bucket using Terraform.
+
+
+resource "aws_s3_bucket" "example" {
+  bucket = "my-tf-test-bucket-12345"  # Replace with a globally unique bucket name
+  acl    = "private"
+}
+
+
+
+4. Create an IAM User
+This Terraform code creates an IAM user with programmatic access.
+
+
+
+resource "aws_iam_user" "example" {
+  name = "my-iam-user"
+}
+
+resource "aws_iam_access_key" "example" {
+  user = aws_iam_user.example.name
+}
+
+
+
+
+5. Create a VPC and Subnet
+Here is an example of creating a VPC and subnet.
+
+
+
+resource "aws_vpc" "example" {
+  cidr_block = "10.0.0.0/16"
+  enable_dns_support = true
+  enable_dns_hostnames = true
+}
+
+resource "aws_subnet" "example" {
+  vpc_id                  = aws_vpc.example.id
+  cidr_block              = "10.0.1.0/24"
+  availability_zone       = "us-east-1a"
+  map_public_ip_on_launch = true
+}
+
+
+
+
+
+6. Security Group
+This example creates a security group that allows SSH access (port 22) and HTTP access (port 80)
+
+
+
+
+
+resource "aws_security_group" "example" {
+  name        = "example_security_group"
+  description = "Allow SSH and HTTP"
+  vpc_id      = aws_vpc.example.id
+
+  ingress {
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+
+
+******************************************************************************
+
+
+terraform init
+terraform validate
+terraform plan
+terraform apply
+terraform destroy
+terraform show
+
+
+
+

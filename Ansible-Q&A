@@ -1,0 +1,144 @@
+1. What is Ansible, and how does it work?
+
+Answer: Ansible is an open-source automation tool for configuration management, application deployment, and task automation. It works by using playbooks written in YAML, which define a set of instructions (tasks) to be executed on remote machines. Ansible operates in an agentless manner, meaning it does not require any software to be installed on target machines (other than SSH for Linux or WinRM for Windows). Ansible connects to remote nodes using SSH (or WinRM for Windows) and executes commands.
+
+
+
+2. What is an Ansible Playbook?
+
+Answer: An Ansible Playbook is a file (written in YAML) that defines a set of tasks and instructions that Ansible should execute on remote machines. A playbook can contain multiple "plays," each of which targets a set of hosts and defines a series of tasks to execute on them. Playbooks can be used for configuring systems, deploying applications, and orchestrating complex workflows.
+
+
+
+
+3. What is the difference between Ansible and Puppet/Chef?
+
+Answer:
+Ansible: Agentless, simpler setup, uses YAML for playbooks, and is more suitable for one-time automation or ad-hoc tasks. Ansible uses SSH to connect to remote systems.
+Puppet/Chef: Require an agent to be installed on managed nodes, have a steeper learning curve, and use their own domain-specific languages (DSLs) for configuration. Puppet and Chef are often used for long-running state management.
+
+
+
+
+4. What is an Ansible Inventory file?
+
+Answer: The Inventory file in Ansible defines the list of target hosts (machines) where tasks will be executed. It can be static (written manually) or dynamic (generated automatically, such as from a cloud provider). It contains groups of hosts and can be in INI, YAML, or JSON format.
+
+
+
+5. What are Ansible Modules?
+
+Answer: Ansible Modules are reusable units of code that Ansible uses to perform tasks on remote machines. They are written in Python, and each module can perform specific actions, such as installing packages, copying files, or managing users. Examples include yum, apt, copy, file, service, etc. Ansible comes with hundreds of built-in modules.
+
+
+
+
+
+
+
+*************************************************************************************
+
+5 Simple Ansible Playbook Examples:
+
+
+
+
+1. Simple Playbook to Install a Package
+
+---
+- name: Install nginx on remote servers
+  hosts: webservers
+  become: yes  # Elevate to root privileges
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+(This playbook installs the nginx package on hosts in the webservers group.)
+
+
+
+
+
+2. Playbook to Copy a File to Remote Servers
+
+---
+- name: Copy index.html to remote servers
+  hosts: webservers
+  tasks:
+    - name: Copy the file to /var/www/html
+      copy:
+        src: ./index.html
+        dest: /var/www/html/index.html
+        mode: '0644'
+
+
+
+This playbook copies the index.html file from the local machine to remote servers, placing it at /var/www/html.
+
+
+
+
+
+
+
+3. Playbook to Restart a Service
+
+
+---
+- name: Restart nginx service on web servers
+  hosts: webservers
+  become: yes
+  tasks:
+    - name: Restart nginx
+      service:
+        name: nginx
+        state: restarted
+
+
+This playbook restarts the nginx service on all hosts in the webservers group.
+
+
+
+4. Playbook to Create a User
+
+---
+- name: Create a new user on all servers
+  hosts: all
+  become: yes
+  tasks:
+    - name: Create a new user
+      user:
+        name: johndoe
+        state: present
+        shell: /bin/bash
+
+This playbook creates a new user johndoe on all remote servers.
+
+
+
+5. Playbook to Add a Firewall Rule
+
+---
+- name: Add firewall rule on remote servers
+  hosts: all
+  become: yes
+  tasks:
+    - name: Allow HTTP traffic
+      ufw:
+        rule: allow
+        name: 'Apache'
+        state: enabled
+
+This playbook adds a firewall rule to allow HTTP traffic (Apache) on remote servers using ufw.
+
+
+
+
+
+
+
+
+

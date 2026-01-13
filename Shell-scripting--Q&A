@@ -1,0 +1,179 @@
+Shell Script: disk_space_monitor.sh
+---------------------------------------
+
+#!/bin/bash
+
+# Set threshold percentage for disk space usage (e.g., 80%)
+THRESHOLD=80
+
+# Email configuration
+TO_EMAIL="your_email@example.com"
+SUBJECT="Disk Space Alert: High Usage Detected"
+MAIL_COMMAND="mail" # Change this if using a different email client (e.g., sendmail)
+
+# Check disk usage and send an alert for partitions exceeding the threshold
+df -h | grep -vE '^Filesystem|tmpfs|cdrom' | awk '{print $1, $5}' | while read -r output; do
+    FILESYSTEM=$(echo "$output" | awk '{print $1}')
+    USAGE=$(echo "$output" | awk '{print $2}' | sed 's/%//')
+
+    if [ "$USAGE" -ge "$THRESHOLD" ]; then
+        # Email message
+        MESSAGE="Warning: Disk space usage on $FILESYSTEM has reached $USAGE%.
+Threshold: $THRESHOLD%.
+
+Details:
+$(df -h | grep "$FILESYSTEM")
+
+Please take necessary action to free up space."
+
+        # Send email
+        echo "$MESSAGE" | $MAIL_COMMAND -s "$SUBJECT" "$TO_EMAIL"
+    fi
+done
+
+-------------------------------------------------------------------------------------------------------------------
+
+Examples of Scripts
+------------------------
+a. Script to Schedule Task Execution
+A bash script to create a backup and schedule it:
+
+-----------------------------------------------------
+#!/bin/bash
+
+# Backup source and destination
+SOURCE="/data"
+DESTINATION="/backup/data_$(date +%Y%m%d).tar.gz"
+
+# Create a backup
+tar -czf "$DESTINATION" "$SOURCE"
+
+# Log success
+echo "$(date): Backup created at $DESTINATION" >>/var/log/backup.log
+
+-------------------------------------------------------------------------------------------------------------------------------
+
+b. Monitoring Disk Usage and Sending Alerts
+-------------------------------------------
+
+#!/bin/bash
+
+THRESHOLD=80
+LOG="/var/log/disk_usage.log"
+
+df -h | grep -vE '^Filesystem|tmpfs|cdrom' | awk '{print $1, $5}' | while read -r output; do
+    FILESYSTEM=$(echo "$output" | awk '{print $1}')
+    USAGE=$(echo "$output" | awk '{print $2}' | sed 's/%//')
+
+    if [ "$USAGE" -ge "$THRESHOLD" ]; then
+        echo "$(date): WARNING: $FILESYSTEM usage is $USAGE%" >>$LOG
+        echo "Warning: $FILESYSTEM is at $USAGE% capacity!" | mail -s "Disk Space Alert" your_email@example.com
+    fi
+done
+
+------------------------------------------------------------------------------------------------------------------------------------
+
+2. Shell Scripting Examples
+
+a. Backup Important Directories
+A script to back up /etc to /backup::
+----------------------------------------------------
+
+#!/bin/bash
+
+# Variables
+SRC_DIR="/etc"
+BACKUP_DIR="/backup/etc_$(date +%Y%m%d).tar.gz"
+
+# Create a backup
+tar -czf "$BACKUP_DIR" "$SRC_DIR"
+
+# Log the result
+if [ $? -eq 0 ]; then
+    echo "Backup of $SRC_DIR completed successfully."
+else
+    echo "Backup failed!" >&2
+fi
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+b. Monitor System Load
+
+A script to monitor CPU load and alert if it exceeds a threshold:
+-----------------------------
+
+#!/bin/bash
+
+# CPU load threshold
+THRESHOLD=2.0
+
+# Get the 1-minute load average
+LOAD=$(awk '{print $1}' /proc/loadavg)
+
+if (($(echo "$LOAD > $THRESHOLD" | bc -l))); then
+    echo "High CPU Load: $LOAD" | mail -s "CPU Load Alert" admin@example.com
+fi
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+****** Cleanup Old Log Files
+
+A script to delete log files older than 7 days:
+***********************************************
+
+#!/bin/bash
+
+# Directory to clean up
+LOG_DIR="/var/log"
+
+# Find and delete log files older than 7 days
+find "$LOG_DIR" -type f -name "*.log" -mtime +7 -exec rm -f {} \;
+
+echo "Old log files removed from $LOG_DIR."
+
+----------------------------------------------------------------------------------------------------------------------------------
+
+. Check Service Health
+A script to check if a service is running and restart it if not:
+
+-------------------------------------------
+
+#!/bin/bash
+
+SERVICE="nginx"
+
+if ! systemctl is-active --quiet "$SERVICE"; then
+    echo "$SERVICE is not running. Restarting..."
+    sudo systemctl restart "$SERVICE"
+
+    if systemctl is-active --quiet "$SERVICE"; then
+        echo "$SERVICE restarted successfully."
+    else
+        echo "Failed to restart $SERVICE!" >&2
+    fi
+else
+    echo "$SERVICE is running."
+fi
+
+--------------------------------------------------------------------------------------------------------
+
+**********User Management Automation*******************
+
+A script to create multiple users:
+**********************************
+
+#!/bin/bash
+
+# List of users to create
+USER_LIST=("user1" "user2" "user3")
+
+for USER in "${USER_LIST[@]}"; do
+    if id "$USER" &>/dev/null; then
+        echo "User $USER already exists."
+    else
+        sudo useradd -m -s /bin/bash "$USER"
+        echo "User $USER created successfully."
+    fi
+done
+
+****************************************************************************************************************

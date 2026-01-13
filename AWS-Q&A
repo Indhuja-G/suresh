@@ -1,0 +1,156 @@
+1. What is AWS?
+
+Answer: AWS (Amazon Web Services) is a comprehensive and widely adopted cloud platform offered by Amazon. It provides a set of cloud services, including compute power, storage options, and networking capabilities. AWS offers a pay-as-you-go pricing model, which means users only pay for the services they use.
+
+
+
+2. What is EC2 (Elastic Compute Cloud)?
+
+Answer: EC2 is a web service that provides resizable compute capacity in the cloud. It is used to host virtual servers, called instances, that can run applications. EC2 instances can be scaled up or down according to the workload.
+Example: If you need to run a web application, you can launch an EC2 instance with a specific operating system, install software on it, and start serving the app to users.
+
+
+
+3. What are the different types of EC2 instances?
+
+Answer: EC2 instances are classified into different families based on their purpose:
+General Purpose (e.g., t2, m5) - Balanced compute, memory, and network resources.
+Compute Optimized (e.g., c5) - For compute-intensive workloads.
+Memory Optimized (e.g., r5) - For memory-intensive applications.
+Storage Optimized (e.g., i3) - For workloads that require high disk throughput.
+GPU Instances (e.g., p3) - For machine learning, AI, and graphic rendering.
+
+
+
+
+
+4. What is an IAM Role?
+
+Answer: IAM (Identity and Access Management) roles allow you to define a set of permissions to perform actions on AWS resources. A role can be assumed by entities such as AWS services or EC2 instances to access resources based on the defined permissions.
+Example: You can create an IAM role for an EC2 instance that allows it to access S3 buckets without needing to store AWS credentials on the instance.
+
+
+
+
+5. What is an S3 bucket, and how is it used?
+
+
+Answer: Amazon S3 (Simple Storage Service) is a scalable object storage service. It stores data as objects in buckets. Buckets are containers that hold the data. You can upload, download, and manage data using the S3 console, AWS CLI, or SDKs.
+Example: If you want to store images for a website, you can upload them to an S3 bucket and use a URL to display them on the website.
+
+
+
+
+
+6. What is the difference between EBS and EFS?
+
+Answer:
+EBS (Elastic Block Store) is block-level storage that can be attached to EC2 instances. It's used for applications that require frequent read and write operations to a disk (e.g., databases).
+EFS (Elastic File System) is a scalable file storage service that can be mounted on multiple EC2 instances at the same time. It is useful for applications that require shared access to files across multiple instances (e.g., web servers or file storage systems).
+
+
+
+
+
+7. What are the different types of Cloud Storage in AWS?
+
+Answer: AWS offers several types of cloud storage:
+S3 – Object storage for data and backups.
+EBS – Block storage for EC2 instances.
+EFS – File storage for multiple instances.
+Glacier – Archival storage for long-term data retention.
+FSx – Managed file systems optimized for specific workloads like Windows or Lustre.
+
+
+
+
+
+8. Explain VPC (Virtual Private Cloud).
+
+Answer: A VPC is a logically isolated network within AWS that you can configure with your own IP address range, subnets, route tables, and gateways. It allows you to securely connect your AWS resources to each other or to your on-premises data center.
+Example: If you have a multi-tier application, you can create a VPC with public subnets for web servers and private subnets for application servers and databases to keep them isolated.
+
+
+
+
+9. What is Auto Scaling in AWS?
+
+Answer: Auto Scaling is a feature that automatically adjusts the number of EC2 instances in a group based on demand. It ensures that you always have the right amount of resources to handle the load.
+Example: If your web application experiences a spike in traffic, Auto Scaling will automatically add more EC2 instances to handle the load, and when traffic decreases, it will reduce the number of instances.
+
+
+
+
+10. What is Route 53 in AWS?
+
+Answer: Route 53 is a scalable Domain Name System (DNS) web service that routes end-user requests to endpoints in a reliable and low-latency manner. It can also be used to register domain names.
+Example: If you have a website hosted on AWS, Route 53 can map your domain name to an EC2 instance or an S3 bucket.
+
+
+
+
+11. Explain CloudFormation in AWS.
+
+Answer: AWS CloudFormation is an infrastructure-as-code service that allows you to define your cloud resources (e.g., EC2 instances, S3 buckets, VPCs) in a template, which can then be used to create and manage resources automatically.
+Example: You can create a CloudFormation template to deploy a complete web application with EC2 instances, security groups, load balancers, and databases.
+
+
+
+
+12. What is Lambda in AWS?
+
+Answer: AWS Lambda is a serverless compute service that runs code in response to events such as changes in data, HTTP requests, or scheduled events. You only pay for the compute time you use, with no need to manage infrastructure.
+Example: You can use Lambda to automatically resize images uploaded to an S3 bucket or to trigger functions when new items are added to a DynamoDB table.
+
+
+
+
+13. What are Security Groups and Network ACLs?
+
+Answer:
+Security Groups are virtual firewalls that control inbound and outbound traffic to EC2 instances. They are stateful, meaning that if you allow incoming traffic, the corresponding outbound traffic is automatically allowed.
+Network ACLs (Access Control Lists) are stateless firewalls that control traffic at the subnet level. They allow you to specify rules for inbound and outbound traffic.
+Example: A Security Group may allow only HTTP and HTTPS traffic to a web server, while a Network ACL could be configured to block all traffic from a specific IP range.
+
+
+
+
+14. What is Elastic Load Balancing (ELB)?
+
+Answer: ELB is a service that automatically distributes incoming application traffic across multiple EC2 instances to ensure high availability and reliability of applications.
+Example: When you deploy a web application with multiple EC2 instances, ELB will distribute traffic between them to ensure no single instance is overwhelmed.
+
+
+
+
+15. Explain RDS and its different types.
+
+Answer: Amazon RDS (Relational Database Service) is a managed relational database service that supports multiple database engines, including MySQL, PostgreSQL, MariaDB, Oracle, and SQL Server.
+Example: You can use RDS to launch a MySQL database and manage backups, patching, and replication without manually configuring the database engine.
+RDS Types:
+Standard: Provides fully managed databases for traditional relational workloads.
+Read Replica: For scaling read workloads and disaster recovery.
+Multi-AZ: Provides high availability and failover support.
+
+
+
+
+16. What is DynamoDB?
+
+Answer: DynamoDB is a fully managed NoSQL database service that provides fast and predictable performance with seamless scalability. It supports key-value and document data models.
+Example: If you need a fast database for a mobile app that stores user data and preferences, you can use DynamoDB to store and retrieve that data quickly.
+
+
+
+
+17. How does AWS pricing work?
+
+Answer: AWS pricing follows a pay-as-you-go model, where you pay for what you use. Pricing is based on factors such as compute time, data transfer, storage, and requests. AWS also provides a free tier with limited usage for new users.
+
+
+
+
+18. What is CloudWatch in AWS?
+
+Answer: Amazon CloudWatch is a monitoring service that provides visibility into your AWS resources and applications. It collects and tracks metrics, logs, and events, allowing you to monitor performance and set alarms.
+Example: You can use CloudWatch to monitor CPU usage on an EC2 instance and set an alarm to notify you if the usage exceeds a threshold.

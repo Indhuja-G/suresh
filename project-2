@@ -1,0 +1,89 @@
+Project Overview
+------------------
+
+
+* This project is an e-commerce application that facilitates sellers to manage their products, orders, and pricing on multiple marketplaces. The application has three main modules:
+
+1. Marketplace Integration: Sellers upload products to both the application and multiple marketplaces (like Amazon, Flipkart, etc.).
+
+2. Order Management: Orders from marketplaces are downloaded, processed, and dispatched to customers.
+
+3. Repricing: Sellers can update the product pricing directly in marketplaces.
+
+4. Email Management: Automatic email notifications are sent to sellers about order details.
+------------------------------------------------------------------------------------------------
+Role and Responsibilities:
+---------------------------
+As a Cloud DevOps Engineer, I was responsible for designing and managing the AWS infrastructure to ensure the application is highly available, scalable, and secure. Here’s how I contributed:
+
+1. AWS Infrastructure Design
+--------------------------------
+Designed a highly available and secure infrastructure using AWS services like:
+--> EC2 for hosting applications.
+--> S3 for storing product data and backups.
+--> RDS for database management.
+--> VPC for isolating resources and managing network traffic.
+--> ECS for containerized workloads.
+--> Lambda for automating specific tasks like triggering email notifications.
+
+2. Infrastructure as Code (IaC)
+--------------------------------
+--> Used Terraform to automate infrastructure provisioning.
+    Example: Provisioning EC2 instances, creating S3 buckets, and configuring IAM roles.
+--> This ensured that the infrastructure was version-controlled, reusable, and easily deployable across environments.
+
+
+3. CI/CD Pipelines
+-------------------------
+--> Automated the deployment process using Jenkins.
+--> Configured pipelines to deploy application code to EC2 instances or ECS containers.
+--> Automated testing and rollback mechanisms to ensure safe deployments.
+
+4. Monitoring and Security
+---------------------------
+--> Monitored infrastructure using AWS CloudWatch to track application performance and uptime.
+--> Used CloudTrail for auditing AWS API activities.
+--> Implemented security best practices:
+--> IAM Policies for least-privilege access.
+--> Encryption for data in transit and at rest using SSL and KMS.
+--> Configured Security Groups and NACLs to control inbound/outbound traffic.
+
+5. Cost Optimization
+--------------------------------
+--> Monitored costs using AWS Cost Explorer and Budgets.
+--> Suggested savings by:
+    -->Using Reserved Instances for EC2.
+    -->Right-sizing resources.
+    -->Deleting unused resources like orphaned EBS volumes.
+
+6. Collaboration and Continuous Improvement
+---------------------------------------------
+--> Worked closely with developers to streamline deployments.
+--> Collaborated with operations and security teams to align with business goals.
+--> Stayed updated with new AWS features to suggest improvements.
+
+Process Workflow
+----------------
+1. Code Commit: Developers pushed code to a Git repository (e.g., GitHub).
+2. Build & Test: Jenkins triggered automated builds and tests.
+3. Infrastructure Setup: Terraform was used to provision infrastructure dynamically.
+4. Deployment: Jenkins pipelines deployed the application to ECS or EC2.
+5. Monitoring: AWS CloudWatch monitored the system for performance and alerts.
+6. Feedback Loop: Based on CloudWatch logs or user feedback, we optimized infrastructure and deployments.
+
+Tools Used:
+-----------
+1. AWS: EC2, S3, RDS, VPC, Lambda, ECS, CloudWatch, CloudTrail, Cost Explorer.
+2. IaC: Terraform.
+3. CI/CD: Jenkins.
+4. Monitoring: AWS CloudWatch.
+5. Version Control: GitHub
+
+How the Process Worked
+---------------------------
+1. A seller uploads product details to the system → Stored in S3 and RDS.
+2. Orders received from marketplaces → Downloaded, processed, and dispatched.
+3. Price updates → Handled by APIs running on ECS containers.
+4. Emails sent → Triggered using Lambda functions.
+
+

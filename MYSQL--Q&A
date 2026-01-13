@@ -1,0 +1,79 @@
+1. What is MySQL?
+
+Answer: MySQL is an open-source relational database management system (RDBMS) based on Structured Query Language (SQL). It is used to manage and store data in a structured format using tables, rows, and columns. It supports various platforms like Linux, Windows, and macOS.
+
+
+
+2. What is the difference between JOIN and UNION in MySQL?
+Answer:
+
+JOIN: Combines columns from two or more tables based on a related column between them. There are different types of joins: INNER JOIN, LEFT JOIN, RIGHT JOIN, etc.
+UNION: Combines rows from two or more SELECT queries into a single result set. It only includes distinct rows (duplicates are removed), unless UNION ALL is used.
+
+
+
+3. What are the different types of JOINS in MySQL?
+Answer:
+
+INNER JOIN: Returns records that have matching values in both tables.
+LEFT JOIN (or LEFT OUTER JOIN): Returns all records from the left table and matched records from the right table.
+RIGHT JOIN (or RIGHT OUTER JOIN): Returns all records from the right table and matched records from the left table.
+FULL JOIN (or FULL OUTER JOIN): Returns all records when there is a match in either left or right table.
+CROSS JOIN: Returns the Cartesian product of the two tables (all combinations of rows).
+
+
+
+
+4. What are indexes in MySQL?
+
+Answer: An index is a data structure that improves the speed of data retrieval operations on a table. Indexes are created on columns that are frequently used in search conditions. It helps to optimize SELECT queries and makes searching faster but can slow down INSERT, UPDATE, and DELETE operations because the index must be updated.
+
+
+
+
+5. What is the difference between DELETE, TRUNCATE, and DROP?
+Answer:
+
+DELETE: Removes rows from a table based on a condition. It can be rolled back (if used in a transaction) and does not remove the table structure.
+TRUNCATE: Removes all rows from a table and resets the table's identity (auto-increment values), but it cannot be rolled back. It is faster than DELETE.
+DROP: Completely removes the table and its structure from the database. It cannot be rolled back.
+
+
+
+6. What is the purpose of the GROUP BY clause?
+
+Answer: The GROUP BY clause is used to group rows that have the same values in specified columns. It is often used with aggregate functions like COUNT(), SUM(), AVG(), MAX(), and MIN() to perform calculations on each group of rows.
+
+
+
+7. What is the difference between VARCHAR and CHAR data types?
+
+Answer:
+VARCHAR: A variable-length string. The storage size is the length of the string plus one byte (for length information). It is more efficient for storing strings of varying lengths.
+CHAR: A fixed-length string. It always occupies the specified number of bytes, even if the actual data is shorter. It is used for fixed-length data like country codes, zip codes, etc.
+
+
+
+
+8. Explain the ACID properties in MySQL.
+
+Answer:
+Atomicity: Ensures that all operations within a transaction are completed; if one operation fails, the entire transaction is rolled back.
+Consistency: Guarantees that the database remains in a consistent state before and after the transaction.
+Isolation: Ensures that concurrent transactions do not interfere with each other.
+Durability: Ensures that once a transaction is committed, it will not be lost, even in case of a system failure.
+
+
+
+
+9. What is a foreign key in MySQL?
+
+Answer: A foreign key is a column or a set of columns that establishes a relationship between two tables. It points to the primary key of another table. It ensures referential integrity by preventing actions that would destroy links between tables (e.g., deleting a record that has dependent records in other tables).
+
+
+
+10. What are stored procedures and triggers in MySQL?
+
+Answer:
+Stored Procedures: A set of SQL statements that can be executed as a single unit. They allow you to store logic and reuse it across multiple SQL queries, improving performance and maintainability.
+Triggers: A type of stored procedure that automatically executes or fires when certain events occur on a specified table (such as INSERT, UPDATE, or DELETE).
